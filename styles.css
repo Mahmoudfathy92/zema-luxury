@@ -2961,3 +2961,13 @@ body.search-open {
     padding: 16px 18px !important;
   }
 }
+
+/* Cart drawer: items + "Complete the look" scroll together, so the items are never squeezed by the footer */
+.drawer-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.drawer-scroll .drawer-body{flex:none;overflow:visible;min-height:120px}
+.drawer-scroll #cartUpsellSection{padding:0 28px 20px}
+.drawer-scroll #cartUpsellSection .zm-cart-upsell{margin-bottom:0}
+@media (max-height:820px){
+  .drawer-footer{padding:14px 28px;gap:10px}
+  .drawer-header{padding:16px 28px}
+}
