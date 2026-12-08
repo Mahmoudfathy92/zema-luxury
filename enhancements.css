@@ -1,6 +1,6 @@
 #zema-ui-proposal .zm-footer .zm-footer-wordmark{font-family:Georgia,serif;font-size:18px;font-weight:400;letter-spacing:-.035em;color:inherit;margin:0 0 16px}
 #zema-ui-proposal .zm-phone .zm-footer .zm-footer-wordmark{font-size:17px}
-#zema-ui-proposal .zm-bag-menu{position:relative;font-size:11px}
+#zema-ui-proposal .zm-bag-menu{position:relative;font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase}
 #zema-ui-proposal .zm-bag-menu summary{list-style:none;padding:12px 0;cursor:var(--cursor-interaction,pointer);white-space:nowrap}
 #zema-ui-proposal .zm-bag-options{position:absolute;top:100%;left:-16px;width:180px;padding:12px 16px;background:var(--zm-paper);border:1px solid var(--zm-rule);z-index:12;box-shadow:0 8px 20px #28231e12}
 #zema-ui-proposal .zm-bag-options :is(a,button){display:block;width:100%;text-align:left;padding:12px 0}

@@ -1,6 +1,6 @@
 window.ZEMA_CONFIG = {
   "storeName": "ZEMA Maison",
-  "whatsapp": "",
+  "whatsapp": "201000000000",
   "orderEndpoint": "api/orders",
   "freeShippingThreshold": 2500,
   "deliveryEstimate": "We will confirm the estimated delivery date for your address before dispatch. Shipping charges will be confirmed with you before your order is finalized.",
@@ -170,5 +170,6 @@ window.ZEMA_CONFIG = {
     }
   ],
   "socialLinks": {},
-  "newsletterUrl": ""
+  "newsletterUrl": "",
+  "metaPixelId": ""
 };

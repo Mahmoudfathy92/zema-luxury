@@ -1,0 +1,629 @@
+/* ============================================================
+   ZEMA Concierge — Luxury AI Styling Assistant & Live Chat
+   ============================================================ */
+
+.zc-toggle-btn {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, #1A1613 0%, #26201B 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #D4AF37;
+  border-radius: 999px;
+  box-shadow: 0 12px 36px rgba(26, 22, 19, 0.45), 0 0 18px rgba(212, 175, 55, 0.28);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hide floating concierge button, proactive bubble and chat window during Cart Drawer, Modals */
+body.cart-open .zc-toggle-btn,
+body.cart-open .zc-proactive-bubble,
+body.cart-open .zc-proactive-card,
+body.cart-open .zc-window,
+body.search-open .zc-toggle-btn,
+body.search-open .zc-proactive-bubble,
+body.search-open .zc-window,
+body:has(#cartDrawer.active) .zc-toggle-btn,
+body:has(#cartDrawer.active) .zc-proactive-bubble,
+body:has(#cartDrawer.active) .zc-proactive-card,
+body:has(#cartDrawer.active) .zc-window,
+body:has(#cartBackdrop.active) .zc-toggle-btn,
+body:has(#cartBackdrop.active) .zc-proactive-bubble,
+body:has(#cartBackdrop.active) .zc-proactive-card,
+body:has(#zoomModal:not([hidden])) .zc-toggle-btn,
+body:has(#zoomModal:not([hidden])) .zc-proactive-bubble,
+body:has(#zoomModal:not([hidden])) .zc-proactive-card {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(18px) scale(0.92) !important;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s !important;
+}
+
+/* Distraction-Free Checkout & Order Receipt: Completely suppress all concierge elements */
+body[data-view="checkout"] #zemaConciergeWidget,
+body[data-view="order"] #zemaConciergeWidget,
+body.view-checkout #zemaConciergeWidget,
+body.view-order #zemaConciergeWidget,
+body:has(#checkoutForm) #zemaConciergeWidget,
+body:has(#checkoutSummary) #zemaConciergeWidget,
+body:has(.checkout-layout) #zemaConciergeWidget,
+body:has(.zm-receipt-section) #zemaConciergeWidget,
+body[data-view="checkout"] .zc-toggle-btn,
+body[data-view="order"] .zc-toggle-btn,
+body[data-view="checkout"] .zc-proactive-bubble,
+body[data-view="order"] .zc-proactive-bubble,
+body[data-view="checkout"] .zc-window,
+body[data-view="order"] .zc-window,
+body:has(#checkoutForm) .zc-toggle-btn,
+body:has(#checkoutForm) .zc-proactive-bubble,
+body:has(#checkoutForm) .zc-window,
+body:has(.checkout-layout) .zc-toggle-btn,
+body:has(.checkout-layout) .zc-proactive-bubble,
+body:has(.checkout-layout) .zc-window,
+body:has(.zm-receipt-section) .zc-toggle-btn,
+body:has(.zm-receipt-section) .zc-proactive-bubble,
+body:has(.zm-receipt-section) .zc-window {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+[dir="rtl"] .zc-toggle-btn {
+  right: auto;
+  left: 26px;
+}
+
+.zc-toggle-btn:hover {
+  background: linear-gradient(135deg, #28211B 0%, #382F27 100%);
+  border-color: #F1D278;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 42px rgba(26, 22, 19, 0.55), 0 0 24px rgba(212, 175, 55, 0.4);
+}
+
+.zc-toggle-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zc-badge-unread {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  background: #E63946;
+  color: #FFFFFF;
+  border: 2px solid #1A1613;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(230, 57, 70, 0.5);
+  animation: zcBadgeBounce 2s infinite ease-in-out;
+}
+
+@keyframes zcBadgeBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+[dir="rtl"] .zc-badge-unread {
+  right: auto;
+  left: -8px;
+}
+
+.zc-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F1D278;
+}
+.zc-toggle-icon svg {
+  display: block;
+}
+
+.zc-pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: #52B788;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.7);
+  animation: zcPulse 2s infinite;
+}
+
+@keyframes zcPulse {
+  0% { box-shadow: 0 0 0 0 rgba(82, 183, 136, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(82, 183, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(82, 183, 136, 0); }
+}
+
+/* Chat Modal / Floating Drawer */
+.zc-window {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  height: 540px;
+  max-height: calc(100vh - 120px);
+  background: #FCFAF7;
+  border: 1px solid rgba(60, 53, 46, 0.12);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(26, 22, 19, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[dir="rtl"] .zc-window {
+  right: auto;
+  left: 24px;
+}
+
+.zc-window.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Header */
+.zc-header {
+  padding: 16px 20px;
+  background: #1A1613;
+  color: #F6F1E9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.zc-header-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zc-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2D2722, #151210);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #D4AF37;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.zc-header-text h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #F6F1E9;
+}
+
+.zc-status {
+  font-size: 11px;
+  color: rgba(246, 241, 233, 0.65);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zc-status i {
+  width: 6px;
+  height: 6px;
+  background: #52B788;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.zc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zc-min-btn,
+.zc-close-btn {
+  background: transparent;
+  border: none;
+  color: #F6F1E9;
+  opacity: 0.7;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zc-min-btn {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.zc-min-btn:hover,
+.zc-close-btn:hover {
+  opacity: 1;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Messages area */
+.zc-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #F9F6F0;
+}
+
+.zc-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  animation: zcSlideIn 0.25s ease-out;
+}
+
+@keyframes zcSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.zc-msg-bot {
+  align-self: flex-start;
+}
+
+[dir="rtl"] .zc-msg-bot {
+  align-self: flex-start;
+}
+
+.zc-msg-user {
+  align-self: flex-end;
+}
+
+.zc-bubble {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.zc-msg-bot .zc-bubble {
+  background: #FFFFFF;
+  color: #2D2722;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+[dir="rtl"] .zc-msg-bot .zc-bubble {
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 4px;
+}
+
+.zc-msg-user .zc-bubble {
+  background: #1A1613;
+  color: #F6F1E9;
+  border-bottom-right-radius: 4px;
+}
+
+[dir="rtl"] .zc-msg-user .zc-bubble {
+  border-bottom-right-radius: 14px;
+  border-bottom-left-radius: 4px;
+}
+
+/* Recommended Product Card Inside Chat */
+.zc-product-rec {
+  margin-top: 10px;
+  background: #FCFAF7;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.zc-product-rec img {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #F0ECE4;
+}
+
+.zc-rec-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.zc-rec-name {
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1A1613;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zc-rec-price {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8B6534;
+  margin: 0 0 6px;
+}
+
+.zc-rec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: #1A1613;
+  color: #F6F1E9;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.zc-rec-btn:hover {
+  background: #3C352E;
+}
+
+/* Quick Chips */
+.zc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.zc-chip {
+  background: rgba(26, 22, 19, 0.05);
+  border: 1px solid rgba(26, 22, 19, 0.08);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  color: #3C352E;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.zc-chip:hover {
+  background: #1A1613;
+  color: #F6F1E9;
+  border-color: #1A1613;
+}
+
+/* Input Area */
+.zc-input-wrap {
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.zc-input {
+  flex: 1;
+  border: 1px solid rgba(60, 53, 46, 0.15);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-family: inherit;
+  background: #F9F6F0;
+  color: #1A1613;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.zc-input:focus {
+  border-color: #D4AF37;
+  background: #FFFFFF;
+}
+
+.zc-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1A1613;
+  color: #F6F1E9;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.zc-send-btn:hover {
+  background: #3C352E;
+  transform: scale(1.05);
+}
+
+.zc-send-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+[dir="rtl"] .zc-send-btn svg {
+  transform: scaleX(-1);
+}
+
+/* WhatsApp Banner at bottom */
+.zc-wa-bar {
+  padding: 8px 14px;
+  background: #F4F0E8;
+  border-top: 1px solid rgba(0, 0, 0, 0.04);
+  text-align: center;
+  font-size: 11px;
+}
+
+.zc-wa-bar a {
+  color: #128C7E;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.zc-wa-bar a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Proactive Luxury Welcome Bubble (Floats above chat button)
+   ============================================================ */
+.zc-proactive-bubble {
+  position: fixed;
+  bottom: 84px;
+  right: 24px;
+  max-width: 300px;
+  background: #1A1613;
+  color: #F6F1E9;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 16px;
+  padding: 12px 16px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  z-index: 998;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[dir="rtl"] .zc-proactive-bubble {
+  right: auto;
+  left: 24px;
+}
+
+.zc-proactive-bubble.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.zc-proactive-tail {
+  position: absolute;
+  bottom: -6px;
+  right: 36px;
+  width: 12px;
+  height: 12px;
+  background: #1A1613;
+  border-right: 1px solid rgba(212, 175, 55, 0.45);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .zc-proactive-tail {
+  right: auto;
+  left: 36px;
+}
+
+.zc-proactive-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #F6F1E9;
+  flex: 1;
+}
+
+.zc-proactive-text strong {
+  color: #E2BC55;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.zc-proactive-close {
+  background: transparent;
+  border: none;
+  color: rgba(246, 241, 233, 0.6);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0 0 0 4px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.zc-proactive-close:hover {
+  color: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .zc-proactive-bubble {
+    right: 16px;
+    bottom: 74px;
+    max-width: calc(100vw - 32px);
+  }
+  [dir="rtl"] .zc-proactive-bubble {
+    left: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .zc-window {
+    right: 12px;
+    bottom: 80px;
+    width: calc(100vw - 24px);
+    height: 480px;
+  }
+  [dir="rtl"] .zc-window {
+    left: 12px;
+  }
+  .zc-toggle-btn {
+    bottom: 18px;
+    right: 18px;
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+  [dir="rtl"] .zc-toggle-btn {
+    left: 18px;
+  }
+}
