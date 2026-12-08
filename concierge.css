@@ -159,9 +159,9 @@ body:has(.zm-receipt-section) .zc-window {
   position: fixed;
   bottom: 84px;
   right: 24px;
-  width: 380px;
+  width: 320px;
   max-width: calc(100vw - 32px);
-  height: 540px;
+  height: 450px;
   max-height: calc(100vh - 120px);
   background: #FCFAF7;
   border: 1px solid rgba(60, 53, 46, 0.12);
@@ -190,7 +190,7 @@ body:has(.zm-receipt-section) .zc-window {
 
 /* Header */
 .zc-header {
-  padding: 16px 20px;
+  padding: 13px 16px;
   background: #1A1613;
   color: #F6F1E9;
   display: flex;
