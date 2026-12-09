@@ -562,6 +562,7 @@ let isZoomed = false;
 
 function openZoom() {
   const img = document.getElementById('mainProductImage');
+  if (img && img.naturalWidth && img.naturalWidth < 900) return; // low-resolution photo: enlarging only makes it blurrier
   const modal = document.getElementById('zoomModal');
   const zoomImg = document.getElementById('zoomImage');
   if (!img || !modal || !zoomImg) return;
@@ -1102,6 +1103,13 @@ const HOME_SLIDES=[
   {img:'media/campaign-taupe-v2.webp',alt:'Warm taupe handbag worn with an ivory linen suit beside sunlit limestone architecture',eyebrow:'THE ZEMA CAMPAIGN',title:'A quiet statement. <em>Everywhere you go.</em>',text:'Distinctive pieces. Effortless style.',cta:'Discover the Collection',cat:'all'},
   {img:'media/campaign-chocolate-v2.webp',alt:'Chocolate shoulder bag carried by a seated model in a warm architectural interior',eyebrow:'THE EVERYDAY MUSE',title:'Elegance, <br><em>in your element.</em>',text:'Considered shapes. Distinctive details.',cta:'Shop the Edit',cat:'shoulder'}
 ];
+const HOME_REEL=[
+  {img:'media/editorial-street-paris.webp',label:'The Edit',labelAr:'استكشفي',cat:'all',g:1.15,tx:'-1.5%',ty:'-1%',d:'0s',video:''},
+  {img:'media/cat-bags.webp',label:'Bags',labelAr:'الحقائب',cat:'bags',g:1.45,tx:'1.5%',ty:'-1.5%',d:'-4s',video:''},
+  {img:'media/detail-zip-wallet.webp',label:'Wallets',labelAr:'المحافظ',cat:'wallets',g:1,tx:'-1%',ty:'1.5%',d:'-8s',video:''},
+  {img:'media/detail-chocolate-shoulder.webp',label:'Shoulder Bags',labelAr:'حقائب الكتف',cat:'bags',g:1.3,tx:'1.5%',ty:'1%',d:'-12s',video:''},
+  {img:'media/cat-charms.webp',label:'Charms',labelAr:'الإكسسوارات',cat:'accessories',g:1,tx:'-1.5%',ty:'-1.5%',d:'-6s',video:''}
+];
 const HOME_TILES=[
   {img:'media/cat-bags.webp?v=323',label:'Bags',labelAr:'الحقائب',sub:'Shop Collection',subAr:'اكتشفي التشكيلة',cat:'bags'},
   {img:'media/cat-wallets.webp?v=323',label:'Wallets',labelAr:'المحافظ',sub:'Shop Collection',subAr:'اكتشفي التشكيلة',cat:'wallets'},
@@ -1210,7 +1218,24 @@ function renderHomeView(){const free=config.freeShippingThreshold;const arrow='<
     <div class="zh-grid">${HOME_BEST.map(id=>homeCard(id,'best')).join('')}</div>
   </section>
 
-  <!-- 7. Editorial Lifestyle Banner -->
+  <!-- 6b. ZEMA reel strip -->
+    <section class="zh-reel" aria-label="${isAr?'عالم زيما':'The ZEMA world'}">
+      <div class="zh-reel-head"><p class="zh-eyebrow">${isAr?'عالم زيما':'THE ZEMA WORLD'}</p></div>
+      <div class="zh-reel-strip">
+        ${HOME_REEL.map(r=>{
+          const label=isAr?r.labelAr:r.label;
+          const media=r.video
+            ? `<video src="${r.video}" poster="${r.img}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="--tx:${r.tx};--ty:${r.ty};--d:${r.d}"></video>`
+            : `<img src="${r.img}" ${imgFallback} alt="" loading="lazy" decoding="async" style="--tx:${r.tx};--ty:${r.ty};--d:${r.d}">`;
+          return `<a class="zh-reel-p" href="#shop/${r.cat}" aria-label="${label}" style="--g:${r.g}">
+            ${media}
+            <span class="zh-reel-cap"><strong>${label}</strong><small>${isAr?'تسوّقي':'Shop'}</small></span>
+          </a>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <!-- 7. Editorial Lifestyle Banner -->
   <section class="zh-banner" aria-label="A touch of everyday luxury">
     <img src="media/banner.webp" ${imgFallback} alt="Black leather handbag with a silk scarf and sunglasses on a marble café table" loading="lazy">
     <div class="zh-banner-copy">
@@ -1379,7 +1404,7 @@ function renderProductView() {
   trackPixelEvent('ViewContent', { content_name: p.name, content_ids: [p.id], content_type: 'product', value: p.price, currency: 'EGP' });
   return `<div class="zm-product-page">
     <nav class="zm-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span>/</span><a href="#shop/${p.cat}">${e(p.cat.charAt(0).toUpperCase()+p.cat.slice(1))}</a><span>/</span>${e(p.name)}</nav>
-    <div class="zm-pdp-layout"><div class="zm-gallery"><div class="zm-main-photo" onclick="openZoom()" style="cursor: zoom-in;" title="Click to enlarge"><img id="mainProductImage" onclick="openZoom()" style="cursor: zoom-in;" src="${e(asset(v.image))}" alt="${e(p.name)} — ${e(v.color)}"><button class="zm-enlarge" onclick="openZoom()" aria-label="Enlarge product image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
+    <div class="zm-pdp-layout"><div class="zm-gallery"><div class="zm-main-photo" onclick="openZoom()" style="cursor: zoom-in;" title="Click to enlarge"><img id="mainProductImage" onload="this.parentNode.classList.toggle('zm-lowres',this.naturalWidth<900)" onclick="openZoom()" style="cursor: zoom-in;" src="${e(asset(v.image))}" alt="${e(p.name)} — ${e(v.color)}"><button class="zm-enlarge" onclick="openZoom()" aria-label="Enlarge product image"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
       <div class="zm-thumbnails">${images.map((im,i)=>`<button class="gallery-thumb zm-thumb ${i===0?'selected':''}" aria-label="View image ${i+1}" aria-pressed="${i===0}" data-image="${e(asset(im))}" data-index="${i}"><img loading="lazy" decoding="async" src="${e(asset(im))}" alt="${e(p.name)} view ${i+1}"></button>`).join('')}</div></div>
       <div class="zm-pdp-info"><p class="zm-eyebrow">THE ZEMA COLLECTION</p><h1>${title}</h1><p class="zm-pdp-price">${money(p.price)} ${p.compare>p.price?`<s>${money(p.compare)}</s>`:''}</p><p class="zm-description">${e(p.desc)}</p>
         <div class="zm-color-choice"><span>COLOR — ${e(v.color.toUpperCase())}</span><div class="zm-color-buttons">${variants(p).map(x=>`<button aria-label="${e(x.color)}" aria-pressed="${x.id===v.id}" onclick="selectVariant('${x.id}')"><span class="zm-swatch" style="background:${/^#[0-9a-f]{6}$/i.test(x.hex)?x.hex:'#b7a08a'}"></span>${e(x.color)}</button>`).join('')}</div></div>
