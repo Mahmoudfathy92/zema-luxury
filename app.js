@@ -1103,13 +1103,6 @@ const HOME_SLIDES=[
   {img:'media/campaign-taupe-v2.webp',alt:'Warm taupe handbag worn with an ivory linen suit beside sunlit limestone architecture',eyebrow:'THE ZEMA CAMPAIGN',title:'A quiet statement. <em>Everywhere you go.</em>',text:'Distinctive pieces. Effortless style.',cta:'Discover the Collection',cat:'all'},
   {img:'media/campaign-chocolate-v2.webp',alt:'Chocolate shoulder bag carried by a seated model in a warm architectural interior',eyebrow:'THE EVERYDAY MUSE',title:'Elegance, <br><em>in your element.</em>',text:'Considered shapes. Distinctive details.',cta:'Shop the Edit',cat:'shoulder'}
 ];
-const HOME_REEL=[
-  {img:'media/editorial-street-paris.webp',label:'The Edit',labelAr:'استكشفي',cat:'all',g:1.15,tx:'-1.5%',ty:'-1%',d:'0s',video:''},
-  {img:'media/cat-bags.webp',label:'Bags',labelAr:'الحقائب',cat:'bags',g:1.45,tx:'1.5%',ty:'-1.5%',d:'-4s',video:''},
-  {img:'media/detail-zip-wallet.webp',label:'Wallets',labelAr:'المحافظ',cat:'wallets',g:1,tx:'-1%',ty:'1.5%',d:'-8s',video:''},
-  {img:'media/detail-chocolate-shoulder.webp',label:'Shoulder Bags',labelAr:'حقائب الكتف',cat:'bags',g:1.3,tx:'1.5%',ty:'1%',d:'-12s',video:''},
-  {img:'media/cat-charms.webp',label:'Charms',labelAr:'الإكسسوارات',cat:'accessories',g:1,tx:'-1.5%',ty:'-1.5%',d:'-6s',video:''}
-];
 const HOME_TILES=[
   {img:'media/cat-bags.webp?v=323',label:'Bags',labelAr:'الحقائب',sub:'Shop Collection',subAr:'اكتشفي التشكيلة',cat:'bags'},
   {img:'media/cat-wallets.webp?v=323',label:'Wallets',labelAr:'المحافظ',sub:'Shop Collection',subAr:'اكتشفي التشكيلة',cat:'wallets'},
@@ -1218,24 +1211,7 @@ function renderHomeView(){const free=config.freeShippingThreshold;const arrow='<
     <div class="zh-grid">${HOME_BEST.map(id=>homeCard(id,'best')).join('')}</div>
   </section>
 
-  <!-- 6b. ZEMA reel strip -->
-    <section class="zh-reel" aria-label="${isAr?'عالم زيما':'The ZEMA world'}">
-      <div class="zh-reel-head"><p class="zh-eyebrow">${isAr?'عالم زيما':'THE ZEMA WORLD'}</p></div>
-      <div class="zh-reel-strip">
-        ${HOME_REEL.map(r=>{
-          const label=isAr?r.labelAr:r.label;
-          const media=r.video
-            ? `<video src="${r.video}" poster="${r.img}" autoplay muted loop playsinline preload="metadata" aria-hidden="true" style="--tx:${r.tx};--ty:${r.ty};--d:${r.d}"></video>`
-            : `<img src="${r.img}" ${imgFallback} alt="" loading="lazy" decoding="async" style="--tx:${r.tx};--ty:${r.ty};--d:${r.d}">`;
-          return `<a class="zh-reel-p" href="#shop/${r.cat}" aria-label="${label}" style="--g:${r.g}">
-            ${media}
-            <span class="zh-reel-cap"><strong>${label}</strong><small>${isAr?'تسوّقي':'Shop'}</small></span>
-          </a>`;
-        }).join('')}
-      </div>
-    </section>
-
-    <!-- 7. Editorial Lifestyle Banner -->
+  <!-- 7. Editorial Lifestyle Banner -->
   <section class="zh-banner" aria-label="A touch of everyday luxury">
     <img src="media/banner.webp" ${imgFallback} alt="Black leather handbag with a silk scarf and sunglasses on a marble café table" loading="lazy">
     <div class="zh-banner-copy">
